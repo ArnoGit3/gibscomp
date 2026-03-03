@@ -2,16 +2,16 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import pymysql
 
-# ---------------- Database Connection ----------------
+
 db = pymysql.connect(
     host="localhost",
     user="root",
-    password="Arno@2004",  # your MySQL password
+    password="Passwword",  
     database="gibscomps"
 )
 cursor = db.cursor()
 
-# ----------------- Helper Functions -----------------
+
 def get_columns(table):
     cursor.execute(f"DESCRIBE {table}")
     columns = [row[0] for row in cursor.fetchall() if row[5] != "auto_increment"]
@@ -86,11 +86,11 @@ def save_record():
     except Exception as e:
         messagebox.showerror("Error", str(e))
 
-# ----------------- GUI -----------------
+
 root = tk.Tk()
 root.title("Gibs Computers")
-root.geometry("900x600")  # Larger window
-root.configure(bg="#87aee9")  # Light dashboard background
+root.geometry("900x600")  
+root.configure(bg="#87aee9")  
 
 style = ttk.Style()
 style.configure("TButton", font=("Segoe UI", 12), padding=10)
